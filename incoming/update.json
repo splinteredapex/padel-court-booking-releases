@@ -1,7 +1,7 @@
 {
-  "versionCode": 1,
-  "versionName": "1.0.0",
-  "apk": "https://github.com/splinteredapex/padel-court-booking-releases/releases/download/v1.0.0/PadelBooker.apk",
-  "sha256": "379065fc24afa02f40cdad0a9f112791f7d4ceed8418bf43ed8964049b673e98",
-  "notes": "First release of Padel Booker.\n- Manage booking day, start time, usage and players in the app\n- Live countdown and history of every attempt\n- Result notifications with Pay now + payment reminder\n- Support tickets with logs; update offered every time the app opens"
+  "versionCode": 2,
+  "versionName": "1.0.1",
+  "apk": "https://github.com/splinteredapex/padel-court-booking-releases/releases/download/v1.0.1/PadelBooker.apk",
+  "sha256": "bf5c6a916bdebe62eab2154c8563538f627f9af5924f3d111390e44d5e61ebec",
+  "notes": "Connected to the cloud: sign in with Google, manage your booking, live history and result notifications."
 }
