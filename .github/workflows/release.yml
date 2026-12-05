@@ -1,0 +1,27 @@
+name: Publish release
+# Pushing a signed build into incoming/ (PadelBooker.apk + update.json) publishes it as a GitHub Release.
+# Uses only the built-in GITHUB_TOKEN; the signing key never touches GitHub.
+on:
+  push:
+    branches: [main]
+    paths: ["incoming/update.json"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd incoming
+          NAME=$(jq -r .versionName update.json)
+          EXPECTED=$(jq -r .sha256 update.json)
+          ACTUAL=$(sha256sum PadelBooker.apk | cut -d' ' -f1)
+          [ "$EXPECTED" = "$ACTUAL" ] || { echo "::error::APK sha256 does not match update.json"; exit 1; }
+          jq -r .notes update.json > "$RUNNER_TEMP/notes.md"
+          gh release create "v$NAME" PadelBooker.apk update.json \
+            --title "Padel Booker $NAME" --notes-file "$RUNNER_TEMP/notes.md" --latest
