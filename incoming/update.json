@@ -1,7 +1,7 @@
 {
-  "versionCode": 2,
-  "versionName": "1.0.1",
-  "apk": "https://github.com/splinteredapex/padel-court-booking-releases/releases/download/v1.0.1/PadelBooker.apk",
-  "sha256": "bf5c6a916bdebe62eab2154c8563538f627f9af5924f3d111390e44d5e61ebec",
-  "notes": "Connected to the cloud: sign in with Google, manage your booking, live history and result notifications."
+  "versionCode": 3,
+  "versionName": "1.1.0",
+  "apk": "https://github.com/splinteredapex/padel-court-booking-releases/releases/download/v1.1.0/PadelBooker.apk",
+  "sha256": "f0a683017c209747de0be468d33d9b56edf631385af083701a194e323846bce2",
+  "notes": "[mandatory] Security update: only invited accounts can use the app. Anyone else is signed out straight away. Notifications now go only to invited users' phones."
 }
